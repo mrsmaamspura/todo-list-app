@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🎀 My Todo App</title>
+<style>
+body{font-family:'Comic Sans MS',cursive,Arial;background:linear-gradient(135deg,#ffe6f2,#fff0f5,#ffe6ff);display:flex;justify-content:center;padding:40px 16px;min-height:100vh}
+.box{background:rgba(255,255,255,.95);padding:28px;border-radius:24px;width:100%;max-width:400px;box-shadow:0 8px 30px rgba(255,105,180,.3);border:2px solid #ffb6d9}
+h2{text-align:center;color:#ff1493;margin:0}
+.sub{text-align:center;color:#ff69b4;font-size:13px;margin-bottom:20px}
+.row{display:flex;gap:8px}
+input{flex:1;padding:13px;border:2px solid #ffb6d9;border-radius:999px;outline:none}
+button{padding:12px 18px;border:0;border-radius:999px;background:linear-gradient(135deg,#ff69b4,#ff1493);color:white;cursor:pointer;font-weight:bold}
+li{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;margin-top:10px;background:#fff0f7;border-radius:14px;color:#d63384}
+.done{text-decoration:line-through;color:#ffb6d9}
+.del{background:#ffb6d9;padding:6px 10px}
+</style>
+</head>
+<body>
+<div class="box">
+<h2>🎀 My Todo List 🎀</h2>
+<p class="sub">✨ cute girlies get things done ✨</p>
+<div class="row">
+<input id="task" placeholder="add something cute... 💭">
+<button onclick="add()">Add ♡</button>
+</div>
+<ul id="list" style="list-style:none;padding:0"></ul>
+<p style="text-align:center;color:#ff69b4;font-size:12px;margin-top:20px">built with ♡ by mrsmaamspura</p>
+</div>
+<script>
+function add(){
+  let v=document.getElementById('task').value.trim();
+  if(!v) return;
+  let li=document.createElement('li');
+  li.innerHTML=`<span onclick="this.classList.toggle('done')">♡ ${v}</span><button class="del" onclick="this.parentElement.remove()">x</button>`;
+  document.getElementById('list').appendChild(li);
+  document.getElementById('task').value='';
+}
+document.getElementById('task').addEventListener('keydown',e=>{if(e.key==='Enter')add()});
+</script>
+</body>
+</html>
